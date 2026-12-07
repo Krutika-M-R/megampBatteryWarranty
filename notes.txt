@@ -1,0 +1,30 @@
+Megamp Industries - Battery Warranty Claims Dashboard
+Development notes
+
+1. Features for additional development time
+- Claim intake forms with document and photo attachments.
+- Claim detail pages with inspection notes, evidence, and audit timelines.
+- Exportable operational reports and configurable date-range filters.
+- Email or SMS notifications when claim status changes.
+- Searchable product, dealer, and customer records.
+
+2. Possible security improvements
+- Use authenticated accounts with server-side, role-based authorization.
+- Enforce least privilege and verify every claim transition in the API.
+- Add CSRF protection, secure session cookies, input validation, and rate limits.
+- Encrypt sensitive data in transit and at rest; rotate and protect secrets.
+- Record immutable audit events and monitor privileged actions.
+- Apply a content security policy and dependency/security update process.
+
+3. Testing and scalability improvements
+- Add automated unit tests for workflow rules and filtering, plus browser-based
+  end-to-end tests for keyboard use, responsive layouts, and confirmation flows.
+- Add accessibility checks and test supported browsers and screen sizes.
+- For a production service, paginate and filter claims on the server, add
+  database indexes, backups, observability, load testing, and horizontal scaling.
+- Validate restore procedures and define service-level and retention policies.
+
+4. AI tools used during development
+- OpenAI Copilot (AI assistant using Copilot SDK in VS Code) assisted with
+  generating and reviewing the dashboard, sample data, documentation, and
+  backend proposal. Human review and local verification remain necessary.

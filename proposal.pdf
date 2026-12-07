@@ -1,0 +1,204 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 7091 >>
+stream
+0.961 0.969 0.980 rg
+0.00 0.00 612.00 792.00 re f
+0.078 0.176 0.306 rg
+0.00 718.00 612.00 74.00 re f
+0.910 0.475 0.196 rg
+0.00 718.00 5.00 74.00 re f
+0.780 0.835 0.894 rg
+BT /F2 8.00 Tf 34.00 772.00 Td (MEGAMP INDUSTRIES  /  WARRANTY OPERATIONS) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 20.00 Tf 34.00 748.00 Td (Backend Architecture Proposal) Tj ET
+0.843 0.886 0.933 rg
+BT /F1 9.00 Tf 34.00 731.00 Td (A secure, auditable foundation for battery warranty claims.) Tj ET
+0.949 0.631 0.420 rg
+BT /F2 7.00 Tf 477.00 748.00 Td (TECHNICAL) Tj ET
+0.780 0.835 0.894 rg
+BT /F1 7.00 Tf 477.00 735.00 Td (OVERVIEW  |  01) Tj ET
+1.000 1.000 1.000 rg
+0.890 0.914 0.937 RG
+34.00 632.00 544.00 72.00 re B
+0.910 0.475 0.196 rg
+BT /F2 7.00 Tf 49.00 688.00 Td (REFERENCE ARCHITECTURE) Tj ET
+0.345 0.412 0.490 rg
+BT /F1 8.00 Tf 49.00 674.00 Td (Simple request path; authorization and workflow rules belong in the API.) Tj ET
+0.957 0.969 0.980 rg
+0.863 0.894 0.925 RG
+51.00 642.00 140.00 24.00 re B
+0.078 0.176 0.306 rg
+BT /F2 8.00 Tf 61.00 655.00 Td (Browser) Tj ET
+0.400 0.463 0.541 rg
+BT /F1 6.60 Tf 61.00 646.00 Td (Staff / Inspector / Admin) Tj ET
+0.957 0.969 0.980 rg
+0.863 0.894 0.925 RG
+237.00 642.00 140.00 24.00 re B
+0.078 0.176 0.306 rg
+BT /F2 8.00 Tf 247.00 655.00 Td (REST API) Tj ET
+0.400 0.463 0.541 rg
+BT /F1 6.60 Tf 247.00 646.00 Td (Auth + workflow rules) Tj ET
+0.957 0.969 0.980 rg
+0.863 0.894 0.925 RG
+423.00 642.00 140.00 24.00 re B
+0.078 0.176 0.306 rg
+BT /F2 8.00 Tf 433.00 655.00 Td (PostgreSQL) Tj ET
+0.400 0.463 0.541 rg
+BT /F1 6.60 Tf 433.00 646.00 Td (Managed relational DB) Tj ET
+0.910 0.475 0.196 RG
+1.50 w 194.00 654.00 m 228.00 654.00 l S
+0.910 0.475 0.196 rg
+228.00 654 m 221.00 658 l 221.00 650 l h f
+0.910 0.475 0.196 RG
+1.50 w 380.00 654.00 m 414.00 654.00 l S
+0.910 0.475 0.196 rg
+414.00 654 m 407.00 658 l 407.00 650 l h f
+1.000 1.000 1.000 rg
+0.890 0.914 0.937 RG
+34.00 500.00 264.00 118.00 re B
+1.000 1.000 1.000 rg
+0.890 0.914 0.937 RG
+310.00 500.00 268.00 118.00 re B
+0.910 0.475 0.196 rg
+BT /F2 7.00 Tf 49.00 599.00 Td (DATABASE & HOSTING) Tj ET
+0.078 0.176 0.306 rg
+BT /F2 10.00 Tf 49.00 580.00 Td (Managed PostgreSQL + Render Web Service) Tj ET
+0.263 0.333 0.416 rg
+BT /F1 7.40 Tf 49.00 563.00 Td (Use PostgreSQL for relational integrity, transactions, and) Tj ET
+0.263 0.333 0.416 rg
+BT /F1 7.40 Tf 49.00 552.00 Td (indexed claim searches. Foreign keys keep claim ownership) Tj ET
+0.263 0.333 0.416 rg
+BT /F1 7.40 Tf 49.00 541.00 Td (and status history consistent; transactions make each state) Tj ET
+0.263 0.333 0.416 rg
+BT /F1 7.40 Tf 49.00 530.00 Td (change atomic. Render can host the REST API and managed) Tj ET
+0.263 0.333 0.416 rg
+BT /F1 7.40 Tf 49.00 519.00 Td (database together; configure backups, TLS, and private access.) Tj ET
+0.910 0.475 0.196 rg
+BT /F2 7.00 Tf 325.00 599.00 Td (ACCESS CONTROL  /  ROLE-BASED) Tj ET
+0.078 0.176 0.306 rg
+BT /F2 10.00 Tf 325.00 580.00 Td (Three least-privilege application roles) Tj ET
+0.263 0.333 0.416 rg
+BT /F1 7.40 Tf 325.00 562.00 Td (ADMIN -  Manage users, view all claims, approve/reject.) Tj ET
+0.263 0.333 0.416 rg
+BT /F1 7.40 Tf 325.00 549.00 Td (INSPECTOR -  View assigned claims; submit inspection result.) Tj ET
+0.263 0.333 0.416 rg
+BT /F1 7.40 Tf 325.00 536.00 Td (STAFF -  Register claims and view claim status.) Tj ET
+0.263 0.333 0.416 rg
+BT /F1 7.40 Tf 325.00 519.00 Td (API authenticates users and checks role + claim scope on) Tj ET
+0.263 0.333 0.416 rg
+BT /F1 7.40 Tf 325.00 508.00 Td (every request; never rely on browser-side checks alone.) Tj ET
+0.910 0.475 0.196 rg
+BT /F2 7.00 Tf 35.00 481.00 Td (CORE DATA MODEL) Tj ET
+0.345 0.412 0.490 rg
+BT /F1 7.70 Tf 35.00 466.00 Td (Use UUID primary keys; timestamps are stored in UTC. Enforce role/status values and unique identifiers in the database.) Tj ET
+1.000 1.000 1.000 rg
+0.890 0.914 0.937 RG
+34.00 316.00 172.00 137.00 re B
+1.000 1.000 1.000 rg
+0.890 0.914 0.937 RG
+220.00 316.00 172.00 137.00 re B
+1.000 1.000 1.000 rg
+0.890 0.914 0.937 RG
+406.00 316.00 172.00 137.00 re B
+0.078 0.176 0.306 rg
+34.00 430.00 172.00 23.00 re f
+0.078 0.176 0.306 rg
+220.00 430.00 172.00 23.00 re f
+0.078 0.176 0.306 rg
+406.00 430.00 172.00 23.00 re f
+1.000 1.000 1.000 rg
+BT /F2 9.00 Tf 46.00 438.00 Td (Users) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 9.00 Tf 232.00 438.00 Td (WarrantyClaims) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8.50 Tf 418.00 438.00 Td (ClaimStatusHistory) Tj ET
+0.200 0.275 0.357 rg
+BT /F2 7.30 Tf 46.00 414.00 Td (user_id  UUID  PK) Tj ET
+0.200 0.275 0.357 rg
+BT /F1 7.30 Tf 46.00 400.00 Td (email  UNIQUE) Tj ET
+0.200 0.275 0.357 rg
+BT /F1 7.30 Tf 46.00 386.00 Td (password_hash) Tj ET
+0.200 0.275 0.357 rg
+BT /F1 7.30 Tf 46.00 372.00 Td (role  \(admin / inspector / staff\)) Tj ET
+0.200 0.275 0.357 rg
+BT /F1 7.30 Tf 46.00 358.00 Td (full_name, is_active) Tj ET
+0.200 0.275 0.357 rg
+BT /F1 7.30 Tf 46.00 344.00 Td (created_at) Tj ET
+0.200 0.275 0.357 rg
+BT /F2 7.10 Tf 232.00 414.00 Td (claim_id  UUID  PK) Tj ET
+0.200 0.275 0.357 rg
+BT /F1 7.10 Tf 232.00 401.00 Td (claim_no  UNIQUE) Tj ET
+0.200 0.275 0.357 rg
+BT /F1 7.10 Tf 232.00 388.00 Td (serial_no, model, city) Tj ET
+0.200 0.275 0.357 rg
+BT /F1 7.10 Tf 232.00 375.00 Td (claim_date, status) Tj ET
+0.200 0.275 0.357 rg
+BT /F1 7.10 Tf 232.00 362.00 Td (created_by  FK -> Users) Tj ET
+0.200 0.275 0.357 rg
+BT /F1 7.10 Tf 232.00 349.00 Td (assigned_inspector  FK -> Users) Tj ET
+0.200 0.275 0.357 rg
+BT /F1 7.10 Tf 232.00 336.00 Td (created_at, updated_at) Tj ET
+0.200 0.275 0.357 rg
+BT /F2 7.10 Tf 418.00 414.00 Td (history_id  UUID  PK) Tj ET
+0.200 0.275 0.357 rg
+BT /F1 7.10 Tf 418.00 400.00 Td (claim_id  FK -> WarrantyClaims) Tj ET
+0.200 0.275 0.357 rg
+BT /F1 7.10 Tf 418.00 386.00 Td (changed_by  FK -> Users) Tj ET
+0.200 0.275 0.357 rg
+BT /F1 7.10 Tf 418.00 372.00 Td (from_status, to_status) Tj ET
+0.200 0.275 0.357 rg
+BT /F1 7.10 Tf 418.00 358.00 Td (note, changed_at) Tj ET
+1.000 1.000 1.000 rg
+0.890 0.914 0.937 RG
+34.00 190.00 544.00 105.00 re B
+0.910 0.475 0.196 rg
+BT /F2 7.00 Tf 49.00 277.00 Td (WORKFLOW, AUDIT & DEPLOYMENT NOTES) Tj ET
+0.200 0.275 0.357 rg
+BT /F1 8.00 Tf 49.00 260.00 Td (New -> Inspection -> Approved or Rejected. Reject terminal-state edits in the API and use a database transaction to) Tj ET
+0.200 0.275 0.357 rg
+BT /F1 8.00 Tf 49.00 247.00 Td (update WarrantyClaims and append ClaimStatusHistory with actor, previous/next status, and timestamp.) Tj ET
+0.906 0.925 0.945 RG
+0.80 w 49.00 235.00 m 563.00 235.00 l S
+0.345 0.412 0.490 rg
+BT /F1 7.60 Tf 49.00 219.00 Td (Deploy the REST API as a Render Web Service and PostgreSQL as a managed database; keep credentials in environment) Tj ET
+0.345 0.412 0.490 rg
+BT /F1 7.60 Tf 49.00 207.00 Td (secrets. Require TLS, least-privilege database access, tested backups, rate limits, validation, and centralized audit logs.) Tj ET
+0.863 0.894 0.925 RG
+0.80 w 34.00 46.00 m 578.00 46.00 l S
+0.451 0.506 0.584 rg
+BT /F1 6.80 Tf 34.00 30.00 Td (PROPOSAL FOR A FUTURE PRODUCTION SERVICE  |  Browser demo remains static and stores no persistent records.) Tj ET
+0.078 0.176 0.306 rg
+BT /F2 7.00 Tf 538.00 30.00 Td (MEGAMP) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+6 0 obj
+<< /Type /Catalog /Pages 5 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000000160 00000 n 
+0000007303 00000 n 
+0000007439 00000 n 
+0000007496 00000 n 
+trailer
+<< /Size 7 /Root 6 0 R >>
+startxref
+7545
+%%EOF

@@ -1,0 +1,1125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d4e">
+  <title>Battery Warranty Claims | Megamp Industries</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy-950: #10233d;
+      --navy-900: #142d4e;
+      --navy-800: #1d416b;
+      --navy-700: #2b5785;
+      --orange-600: #e87932;
+      --orange-100: #fff1e7;
+      --ink: #1f2937;
+      --muted: #64748b;
+      --subtle: #94a3b8;
+      --line: #e5eaf0;
+      --surface: #ffffff;
+      --canvas: #f5f7fa;
+      --green: #18794e;
+      --green-bg: #e8f6ef;
+      --blue: #2863a4;
+      --blue-bg: #eaf2fc;
+      --amber: #a65c13;
+      --amber-bg: #fff4e5;
+      --red: #b42332;
+      --red-bg: #fdecef;
+      --shadow: 0 2px 8px rgba(16, 35, 61, .045), 0 1px 2px rgba(16, 35, 61, .035);
+      --radius: 12px;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; min-width: 320px; background: var(--canvas); color: var(--ink); }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .auth-screen { display: grid; min-height: 100vh; place-items: center; padding: 24px; background: var(--canvas); }
+    .auth-screen[hidden], .app-shell[hidden] { display: none; }
+    .auth-card { width: min(420px, 100%); padding: 30px; border: 1px solid var(--line); border-radius: 14px; background: white; box-shadow: var(--shadow); }
+    .auth-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+    .auth-brand strong { display: block; color: var(--navy-950); font-size: 13px; letter-spacing: .04em; }
+    .auth-brand span { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
+    .auth-card h1 { margin: 0; color: var(--navy-950); font-size: 21px; }
+    .auth-card > p { margin: 8px 0 22px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .form-field { display: grid; gap: 6px; margin-bottom: 14px; }
+    .form-field label { color: #475569; font-size: 11px; font-weight: 650; }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%; min-height: 39px; padding: 9px 10px; border: 1px solid #dce4ec; border-radius: 7px;
+      background: white; color: var(--ink); font-size: 12px;
+    }
+    .form-field textarea { min-height: 108px; resize: vertical; }
+    .auth-error { min-height: 18px; margin: 0 0 8px; color: var(--red); font-size: 11px; }
+    .auth-submit { width: 100%; min-height: 40px; }
+    .server-session-note { margin-top: 16px; color: #8793a2; font-size: 10px; line-height: 1.5; }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid rgba(232, 121, 50, .35);
+      outline-offset: 2px;
+    }
+    .app-shell { min-height: 100vh; }
+    .sidebar {
+      position: fixed; inset: 0 auto 0 0; z-index: 20; display: flex; flex-direction: column;
+      width: 252px; padding: 24px 16px 18px; background: var(--navy-900); color: #d7e2ee;
+      transition: width .2s ease, transform .2s ease;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 8px; color: white; }
+    .brand-mark {
+      display: grid; width: 36px; height: 36px; place-items: center; border-radius: 10px;
+      background: var(--orange-600); color: white; font-weight: 800; font-size: 15px; letter-spacing: -.08em;
+    }
+    .brand-copy { line-height: 1.15; white-space: nowrap; overflow: hidden; }
+    .brand-copy strong { display: block; font-size: 14px; letter-spacing: .035em; }
+    .brand-copy span { display: block; margin-top: 4px; color: #aabbd0; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+    .nav-section-label { margin: 38px 10px 12px; color: #91a5bd; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .nav-list { display: grid; gap: 5px; padding: 0; margin: 0; list-style: none; }
+    .nav-link {
+      display: flex; align-items: center; gap: 13px; width: 100%; padding: 11px 12px; border: 0;
+      border-radius: 8px; background: transparent; color: #c4d2e1; text-align: left; font-size: 13px;
+      transition: background .16s ease, color .16s ease;
+    }
+    .nav-link:hover { background: rgba(255,255,255,.08); color: white; }
+    .nav-link.active { background: #24466d; color: white; font-weight: 600; }
+    .nav-link.active .icon { color: #ffad76; }
+    .nav-link .icon { flex: 0 0 18px; color: #a9bad0; }
+    .main[data-view="overview"] #claimsSection, .main[data-view="claims"] #overviewSection,
+    .main[data-view="users"] #overviewSection, .main[data-view="users"] #claimsSection { display: none; }
+    .sidebar-bottom { margin-top: auto; }
+    .sidebar-bottom .nav-list { display: none; }
+    .sidebar-note { padding: 14px 12px; border-top: 1px solid rgba(255,255,255,.12); color: #aabbd0; font-size: 11px; line-height: 1.55; }
+    .sidebar-note strong { display: block; margin-bottom: 4px; color: #e3ebf4; font-size: 11px; }
+    .sidebar.collapsed { width: 76px; padding-inline: 12px; }
+    .sidebar.collapsed .brand { padding-inline: 8px; }
+    .sidebar.collapsed .brand-copy, .sidebar.collapsed .nav-section-label,
+    .sidebar.collapsed .nav-link span, .sidebar.collapsed .sidebar-note { display: none; }
+    .sidebar.collapsed .nav-link { justify-content: center; padding-inline: 0; }
+    .sidebar.collapsed .nav-link .icon { flex-basis: 20px; }
+    .role-tag { display: inline-flex; align-items: center; min-height: 20px; padding: 0 7px; border-radius: 99px; background: #edf2f8; color: var(--navy-800); font-size: 9px; font-weight: 650; }
+    .profile-actions { display: flex; align-items: center; gap: 10px; }
+    .register-button { min-height: 35px; white-space: nowrap; }
+    .assignee-select { max-width: 135px; height: 30px; margin-right: 5px; border: 1px solid var(--line); border-radius: 6px; background: white; color: #46566a; font-size: 10px; }
+    .main { min-height: 100vh; margin-left: 252px; transition: margin-left .2s ease; }
+    .main.expanded { margin-left: 76px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 82px;
+      padding: 15px 34px; border-bottom: 1px solid var(--line); background: var(--surface);
+    }
+    .topbar-left, .topbar-right { display: flex; align-items: center; }
+    .topbar-left { gap: 15px; min-width: 0; }
+    .topbar-right { gap: 22px; }
+    .icon-button {
+      display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--line);
+      border-radius: 8px; background: white; color: #52657b;
+    }
+    .icon-button:hover { border-color: #b8c5d3; background: #f8fafc; }
+    .menu-toggle { width: 34px; height: 34px; border: 0; }
+    .page-heading h1 { margin: 0; color: var(--navy-950); font-size: 19px; font-weight: 700; letter-spacing: -.025em; }
+    .page-heading p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .header-search {
+      display: flex; align-items: center; gap: 9px; width: min(250px, 25vw); height: 38px;
+      padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted);
+      background: #fbfcfd;
+    }
+    .header-search:focus-within { border-color: #8ca5c0; background: white; }
+    .header-search input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 12px; }
+    .header-search input::placeholder { color: #95a2b1; }
+    .current-date { color: #526174; font-size: 12px; white-space: nowrap; }
+    .profile { display: flex; align-items: center; gap: 9px; }
+    .avatar {
+      display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%;
+      background: #e9eef5; color: var(--navy-800); font-size: 11px; font-weight: 700;
+    }
+    .profile-copy { line-height: 1.25; white-space: nowrap; }
+    .profile-copy strong { display: block; font-size: 11px; font-weight: 650; }
+    .profile-copy span { color: var(--muted); font-size: 10px; }
+    .content { width: min(1440px, 100%); margin: 0 auto; padding: 29px 34px 40px; }
+    .intro-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 19px; }
+    .eyebrow { margin-bottom: 6px; color: var(--orange-600); font-size: 10px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    .intro-row h2 { margin: 0; color: var(--navy-950); font-size: 18px; letter-spacing: -.02em; }
+    .intro-row p { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+    .updated-label { display: inline-flex; align-items: center; gap: 7px; color: #718096; font-size: 11px; white-space: nowrap; }
+    .updated-dot { width: 7px; height: 7px; border-radius: 50%; background: #37a36f; }
+    .summary-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 23px; }
+    .summary-card {
+      min-height: 124px; padding: 17px 17px 15px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--surface); box-shadow: var(--shadow);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-label { color: #68778a; font-size: 11px; font-weight: 600; }
+    .card-icon { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 9px; }
+    .card-icon.total { background: #edf2f8; color: var(--navy-800); }
+    .card-icon.new { background: var(--blue-bg); color: var(--blue); }
+    .card-icon.inspection { background: var(--amber-bg); color: var(--amber); }
+    .card-icon.approved { background: var(--green-bg); color: var(--green); }
+    .card-icon.rejected { background: var(--red-bg); color: var(--red); }
+    .card-value { margin-top: 11px; color: var(--navy-950); font-size: 27px; font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+    .card-foot { margin-top: 7px; color: #8995a4; font-size: 10px; }
+    .table-panel { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+    .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 20px 16px; }
+    .panel-title h3 { margin: 0; color: var(--navy-950); font-size: 14px; font-weight: 700; }
+    .panel-title p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+    .table-controls { display: flex; align-items: center; gap: 10px; }
+    .filter-label { color: #59697c; font-size: 11px; font-weight: 600; }
+    .status-filter {
+      min-width: 137px; height: 35px; padding: 0 30px 0 10px; border: 1px solid var(--line); border-radius: 7px;
+      background: #fff; color: #334155; font-size: 11px;
+    }
+    .record-count { padding: 0 20px 12px; color: #738195; font-size: 11px; }
+    .record-count strong { color: #334155; font-weight: 650; }
+    .table-scroll { overflow-x: auto; border-top: 1px solid #edf0f4; }
+    table { width: 100%; min-width: 850px; border-collapse: collapse; text-align: left; }
+    thead { background: #f8fafc; }
+    th { height: 42px; padding: 0 17px; color: #718096; font-size: 10px; font-weight: 700; letter-spacing: .045em; white-space: nowrap; text-transform: uppercase; }
+    td { height: 58px; padding: 9px 17px; border-top: 1px solid #edf0f4; color: #38475a; font-size: 11px; white-space: nowrap; }
+    tbody tr { transition: background .15s ease; }
+    tbody tr:hover { background: #fafbfd; }
+    td.claim-number { color: var(--navy-800); font-weight: 700; }
+    td.serial-number { color: #425267; font-family: "Cascadia Code", Consolas, monospace; font-size: 10px; }
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 99px; font-size: 10px; font-weight: 650; }
+    .status-badge::before { width: 6px; height: 6px; border-radius: 50%; background: currentColor; content: ""; }
+    .status-new { background: var(--blue-bg); color: var(--blue); }
+    .status-inspection { background: var(--amber-bg); color: var(--amber); }
+    .status-approved { background: var(--green-bg); color: var(--green); }
+    .status-rejected { background: var(--red-bg); color: var(--red); }
+    .action-button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 30px; padding: 0 10px;
+      border: 1px solid #dce4ec; border-radius: 6px; background: white; color: #315579; font-size: 10px; font-weight: 650;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .action-button:hover { border-color: #afc1d3; background: #f5f8fb; }
+    .action-button.terminal { cursor: default; border-color: transparent; background: transparent; color: #9aa5b2; }
+    .empty-state { padding: 46px 20px 50px; color: #718096; text-align: center; }
+    .empty-state .empty-icon { display: grid; width: 42px; height: 42px; margin: 0 auto 12px; place-items: center; border-radius: 12px; background: #f1f5f9; color: #73849a; }
+    .empty-state strong { display: block; margin-bottom: 5px; color: #344256; font-size: 12px; }
+    .empty-state span { font-size: 11px; }
+    .table-footer { display: flex; justify-content: space-between; gap: 15px; padding: 12px 20px; border-top: 1px solid #edf0f4; color: #8290a1; font-size: 10px; }
+    .footer-legend { display: flex; align-items: center; gap: 14px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot { width: 6px; height: 6px; border-radius: 50%; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(12, 27, 46, .52); }
+    .modal-backdrop[hidden] { display: none; }
+    .modal { width: min(440px, 100%); border: 1px solid rgba(255,255,255,.55); border-radius: 14px; background: white; box-shadow: 0 18px 55px rgba(16,35,61,.23); }
+    .modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 20px 21px 14px; }
+    .modal-header h2 { margin: 0; color: var(--navy-950); font-size: 16px; }
+    .modal-header p { margin: 6px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .modal-close { border: 0; background: transparent; color: #78889b; padding: 3px; }
+    .modal-content { padding: 0 21px 18px; }
+    .claim-summary { padding: 11px 12px; border: 1px solid #e8edf2; border-radius: 8px; background: #f8fafc; color: #526174; font-size: 11px; line-height: 1.7; }
+    .claim-summary strong { color: var(--navy-800); }
+    .choice-label { display: block; margin: 17px 0 8px; color: #475569; font-size: 11px; font-weight: 650; }
+    .status-choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .status-choice { position: relative; }
+    .status-choice input { position: absolute; opacity: 0; }
+    .status-choice span { display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 11px; border: 1px solid #e2e8f0; border-radius: 8px; color: #475569; font-size: 11px; cursor: pointer; }
+    .status-choice input:checked + span { border-color: #87a1bc; background: #f1f6fb; color: var(--navy-800); box-shadow: inset 0 0 0 1px #87a1bc; }
+    .status-choice input:focus-visible + span { outline: 3px solid rgba(232,121,50,.35); outline-offset: 2px; }
+    .choice-mark { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .choice-mark.reject { background: var(--red); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 9px; padding: 14px 21px 19px; border-top: 1px solid #edf0f4; }
+    .button-secondary, .button-primary { min-height: 35px; padding: 0 14px; border-radius: 7px; font-size: 11px; font-weight: 650; }
+    .button-secondary { border: 1px solid #dbe3eb; background: white; color: #4a5b70; }
+    .button-primary { border: 1px solid var(--navy-800); background: var(--navy-800); color: white; }
+    .button-primary:hover { background: var(--navy-900); }
+    .toast-region { position: fixed; right: 24px; bottom: 24px; z-index: 70; display: grid; gap: 9px; }
+    .toast {
+      display: flex; align-items: center; gap: 10px; min-width: 260px; max-width: min(380px, calc(100vw - 32px));
+      padding: 13px 15px; border: 1px solid #cce8d9; border-radius: 9px; background: white; color: #245c3e;
+      box-shadow: 0 8px 26px rgba(16,35,61,.14); font-size: 11px; animation: toast-in .18s ease-out;
+    }
+    .toast-mark { display: grid; width: 21px; height: 21px; flex: 0 0 21px; place-items: center; border-radius: 50%; background: var(--green-bg); color: var(--green); }
+    .toast.error { border-color: #f0c9cd; color: var(--red); }
+    .toast.error .toast-mark { background: var(--red-bg); color: var(--red); }
+    .mobile-scrim { display: none; }
+    @keyframes toast-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 1180px) {
+      .topbar { padding-inline: 24px; }
+      .content { padding-inline: 24px; }
+      .summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .topbar-right { gap: 14px; }
+      .profile-copy { display: none; }
+    }
+    @media (max-width: 760px) {
+      .sidebar { width: 252px; transform: translateX(-100%); }
+      .sidebar.mobile-open { transform: translateX(0); }
+      .sidebar.collapsed { width: 252px; }
+      .sidebar.collapsed .brand-copy, .sidebar.collapsed .nav-section-label,
+      .sidebar.collapsed .nav-link span, .sidebar.collapsed .sidebar-note { display: initial; }
+      .sidebar.collapsed .nav-section-label { display: block; }
+      .sidebar.collapsed .sidebar-note { display: block; }
+      .sidebar.collapsed .nav-link { justify-content: flex-start; padding-inline: 12px; }
+      .sidebar.collapsed .brand-copy { display: block; }
+      .main, .main.expanded { margin-left: 0; }
+      .mobile-scrim.visible { position: fixed; inset: 0; z-index: 15; display: block; background: rgba(15, 30, 48, .38); }
+      .topbar { min-height: 72px; padding: 12px 16px; gap: 12px; }
+      .topbar-right { gap: 12px; }
+      .page-heading h1 { font-size: 16px; }
+      .page-heading p { max-width: 230px; font-size: 10px; }
+      .current-date { display: none; }
+      .header-search { width: 38px; padding: 0 10px; transition: width .18s ease; }
+      .header-search:focus-within { position: absolute; z-index: 3; right: 80px; width: min(260px, calc(100vw - 115px)); background: white; }
+      .header-search input { min-width: 0; }
+      .content { padding: 22px 16px 28px; }
+      .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .summary-card { min-height: 112px; padding: 14px; }
+      .summary-card:first-child { grid-column: span 2; min-height: 98px; }
+      .intro-row { align-items: flex-start; }
+      .updated-label { padding-top: 3px; font-size: 9px; }
+      .panel-heading { align-items: flex-start; flex-direction: column; padding: 16px; }
+      .table-controls { width: 100%; justify-content: space-between; }
+      .record-count { padding-inline: 16px; }
+      .table-footer { align-items: flex-start; flex-direction: column; padding-inline: 16px; }
+      .footer-legend { flex-wrap: wrap; gap: 9px 13px; }
+      .toast-region { right: 16px; bottom: 16px; }
+    }
+    @media (max-width: 390px) {
+      .page-heading p { max-width: 175px; }
+      .topbar { gap: 7px; }
+      .topbar-left { gap: 8px; }
+      .topbar-right { gap: 8px; }
+      .profile { gap: 0; }
+      .updated-label { white-space: normal; text-align: right; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <section class="auth-screen" id="authScreen" aria-labelledby="signInTitle" hidden>
+    <div class="auth-card">
+      <div class="auth-brand"><div class="brand-mark" aria-hidden="true">M</div><div><strong>MEGAMP</strong><span>Industries</span></div></div>
+      <h1 id="signInTitle">Sign in</h1>
+      <p>Access the warranty claims workspace with your assigned account.</p>
+      <form id="loginForm">
+        <div class="form-field"><label for="loginEmail">Work email</label><input id="loginEmail" name="email" type="email" autocomplete="username" required maxlength="254"></div>
+        <div class="form-field"><label for="loginPassword">Password</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" required maxlength="256"></div>
+        <p class="auth-error" id="loginError" role="alert"></p>
+        <button class="button-primary auth-submit" type="submit">Sign in securely</button>
+      </form>
+      <div class="server-session-note">Sessions are protected by an HttpOnly cookie and expire after 30 minutes.</div>
+    </div>
+  </section>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">M</div>
+        <div class="brand-copy"><strong>MEGAMP</strong><span>Industries</span></div>
+      </div>
+      <div class="nav-section-label">Workspace</div>
+      <nav aria-label="Workspace">
+        <ul class="nav-list">
+          <li><button class="nav-link active" type="button" data-nav-target="dashboard" aria-current="page" aria-label="Dashboard"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="15" width="7" height="6" rx="1"/></svg><span>Dashboard</span></button></li>
+          <li><button class="nav-link" type="button" data-nav-target="claims" aria-label="Warranty Claims"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/><path d="M14 3.5V8h4M8 12h8M8 16h5"/></svg><span>Warranty Claims</span></button></li>
+          <li><button class="nav-link" type="button" data-nav-target="overview" aria-label="Overview"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg><span>Overview</span></button></li>
+          <li><button class="nav-link" id="usersNav" type="button" data-nav-target="users" aria-label="User management" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M17 11a3 3 0 1 0 0-6M18 14a5 5 0 0 1 3 5v1"/></svg><span>User Management</span></button></li>
+        </ul>
+      </nav>
+      <div class="sidebar-bottom">
+        <ul class="nav-list" hidden>
+          <li><button class="nav-link" type="button" aria-label="Settings (visual placeholder)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.7 1.7 0 1 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 1 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 1 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V4a1.7 1.7 0 1 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 1 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2.9Z"/></svg><span>Settings</span></button></li>
+        </ul>
+        <div class="sidebar-note"><strong>Warranty Operations</strong>Internal claims management workspace</div>
+      </div>
+    </aside>
+    <div class="mobile-scrim" id="mobileScrim"></div>
+    <main class="main" id="main" data-view="dashboard">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-toggle" id="sidebarToggle" type="button" aria-label="Toggle navigation" aria-expanded="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="page-heading"><h1>Battery Warranty Claims</h1><p>Monitor and manage customer battery warranty requests.</p></div>
+        </div>
+        <div class="topbar-right">
+          <label class="header-search" aria-label="Search claims">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="searchInput" type="search" placeholder="Search claim or serial" autocomplete="off" aria-label="Search by claim number or battery serial number">
+          </label>
+          <time class="current-date" id="currentDate"></time>
+          <div class="profile-actions">
+            <div class="profile" id="profileInfo" aria-label="Demo workspace">
+              <div class="avatar" id="profileAvatar" aria-hidden="true">MD</div>
+              <div class="profile-copy"><strong id="profileName">Demo workspace</strong><span class="role-tag" id="profileRole">Sample data</span></div>
+            </div>
+            <button class="button-secondary" id="logoutButton" type="button" hidden>Sign out</button>
+          </div>
+        </div>
+      </header>
+      <div class="content">
+        <section id="overviewSection" aria-labelledby="overviewHeading">
+          <div class="intro-row">
+            <div><div class="eyebrow">Operations overview</div><h2 id="overviewHeading">Claims at a glance</h2><p>Track warranty requests through every stage of review.</p></div>
+            <div class="updated-label"><span class="updated-dot" aria-hidden="true"></span>Interactive demo</div>
+          </div>
+          <div class="summary-grid" id="summaryCards" aria-label="Claim summary"></div>
+        </section>
+        <section class="table-panel" id="claimsSection" aria-labelledby="claimsHeading">
+          <div class="panel-heading">
+            <div class="panel-title"><h3 id="claimsHeading">Warranty claims</h3><p>Review and update customer battery claims.</p></div>
+            <div class="table-controls">
+              <button class="button-primary register-button" id="registerClaimButton" type="button" hidden>+ Register claim</button>
+              <label class="filter-label" for="statusFilter">Status</label>
+              <select class="status-filter" id="statusFilter">
+                <option value="All">All Statuses</option>
+                <option value="New">New</option>
+                <option value="Inspection">Inspection</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+          <div class="record-count" id="recordCount" aria-live="polite"></div>
+          <div class="table-scroll">
+            <table aria-describedby="recordCount">
+              <thead><tr><th scope="col">Claim Number</th><th scope="col">Battery Serial Number</th><th scope="col">Battery Model</th><th scope="col">Customer City</th><th scope="col">Claim Date</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+              <tbody id="claimsBody"></tbody>
+            </table>
+            <div class="empty-state" id="emptyState" hidden>
+              <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></div>
+              <strong>No matching claims</strong><span>Try another claim number, serial number, or status.</span>
+            </div>
+          </div>
+          <div class="table-footer">
+            <span>Claim workflow: New → Inspection → Approved or Rejected</span>
+            <div class="footer-legend" aria-label="Status legend">
+              <span class="legend-item"><i class="legend-dot" style="background:#5285c1"></i>New</span>
+              <span class="legend-item"><i class="legend-dot" style="background:#d38a35"></i>Inspection</span>
+              <span class="legend-item"><i class="legend-dot" style="background:#37a36f"></i>Approved</span>
+              <span class="legend-item"><i class="legend-dot" style="background:#d15e6b"></i>Rejected</span>
+            </div>
+          </div>
+        </section>
+        <section class="table-panel" id="usersSection" aria-labelledby="usersHeading" hidden>
+          <div class="panel-heading">
+            <div class="panel-title"><h3 id="usersHeading">User management</h3><p>Create accounts and manage access for the warranty team.</p></div>
+            <button class="button-primary register-button" id="addUserButton" type="button">+ Add user</button>
+          </div>
+          <div class="table-scroll">
+            <table aria-label="Workspace users">
+              <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+              <tbody id="usersBody"></tbody>
+            </table>
+            <div class="empty-state" id="usersEmpty" hidden><strong>No users found</strong><span>Create a user to grant workspace access.</span></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="updateModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription">
+      <div class="modal-header">
+        <div><h2 id="modalTitle">Update claim</h2><p id="modalDescription">Choose the next status for this warranty claim.</p></div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="modal-content">
+        <div class="claim-summary" id="claimSummary"></div>
+        <span class="choice-label">Select outcome</span>
+        <div class="status-choices" id="statusChoices"></div>
+        <div class="form-field" id="inspectionResultBox" hidden>
+          <label for="inspectionResult">Inspection findings</label>
+          <textarea id="inspectionResult" maxlength="2000" minlength="10" placeholder="Describe the inspection findings (10–2,000 characters)." required></textarea>
+        </div>
+      </div>
+      <div class="modal-backdrop" id="registerModal" hidden>
+        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
+          <div class="modal-header"><div><h2 id="registerTitle">Register a warranty claim</h2><p>New claims are saved with status New.</p></div><button class="modal-close" data-close-register type="button" aria-label="Close dialog">×</button></div>
+          <form id="registerForm">
+            <div class="modal-content">
+              <div class="form-field"><label for="claimSerial">Battery serial number</label><input id="claimSerial" name="serial" required maxlength="64"></div>
+              <div class="form-field"><label for="claimModel">Battery model</label><input id="claimModel" name="model" required maxlength="80"></div>
+              <div class="form-field"><label for="claimCity">Customer city</label><input id="claimCity" name="city" required maxlength="100"></div>
+              <div class="form-field"><label for="claimDate">Claim date</label><input id="claimDate" name="date" type="date" required></div>
+              <p class="auth-error" id="registerError" role="alert"></p>
+            </div>
+            <div class="modal-actions"><button class="button-secondary" data-close-register type="button">Cancel</button><button class="button-primary" type="submit">Register claim</button></div>
+          </form>
+        </section>
+      </div>
+      <div class="modal-backdrop" id="userModal" hidden>
+        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+          <div class="modal-header"><div><h2 id="userModalTitle">Add workspace user</h2><p>Use a unique email and a temporary password of at least 12 characters.</p></div><button class="modal-close" data-close-user type="button" aria-label="Close dialog">×</button></div>
+          <form id="userForm">
+            <div class="modal-content">
+              <div class="form-field"><label for="userFullName">Full name</label><input id="userFullName" name="fullName" required maxlength="120"></div>
+              <div class="form-field"><label for="userEmail">Work email</label><input id="userEmail" name="email" type="email" required maxlength="254"></div>
+              <div class="form-field"><label for="userRole">Role</label><select id="userRole" name="role" required><option>Staff</option><option>Inspector</option><option>Admin</option></select></div>
+              <div class="form-field"><label for="userPassword">Temporary password</label><input id="userPassword" name="password" type="password" minlength="12" required autocomplete="new-password"></div>
+              <p class="auth-error" id="userError" role="alert"></p>
+            </div>
+            <div class="modal-actions"><button class="button-secondary" data-close-user type="button">Cancel</button><button class="button-primary" type="submit">Create user</button></div>
+          </form>
+        </section>
+      </div>
+      <div class="modal-actions">
+        <button class="button-secondary" id="cancelUpdate" type="button">Cancel</button>
+        <button class="button-primary" id="confirmUpdate" type="button">Confirm update</button>
+      </div>
+    </section>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    "use strict";
+    const claims = [
+      { claimNo: "WC-1001", serial: "MB12-240518-0042", model: "MB-12V-100Ah", city: "Mysuru", date: "2026-11-28", status: "Inspection" },
+      { claimNo: "WC-1002", serial: "MB12-240601-0187", model: "MB-12V-75Ah", city: "Pune", date: "2026-12-01", status: "New" },
+      { claimNo: "WC-1003", serial: "MB24-240422-0091", model: "MB-24V-150Ah", city: "Coimbatore", date: "2026-11-26", status: "Approved" },
+      { claimNo: "WC-1004", serial: "MB12-240307-0314", model: "MB-12V-150Ah", city: "Jaipur", date: "2026-11-24", status: "Rejected" },
+      { claimNo: "WC-1005", serial: "MB12-240729-0068", model: "MB-12V-100Ah", city: "Hyderabad", date: "2026-12-02", status: "New" },
+      { claimNo: "WC-1006", serial: "MB06-240215-0246", model: "MB-6V-180Ah", city: "Kochi", date: "2026-11-20", status: "Inspection" },
+      { claimNo: "WC-1007", serial: "MB12-240512-0113", model: "MB-12V-75Ah", city: "Ahmedabad", date: "2026-11-18", status: "Approved" },
+      { claimNo: "WC-1008", serial: "MB24-240804-0039", model: "MB-24V-200Ah", city: "Nagpur", date: "2026-12-03", status: "New" },
+      { claimNo: "WC-1009", serial: "MB12-240118-0275", model: "MB-12V-100Ah", city: "Bengaluru", date: "2026-11-16", status: "Rejected" },
+      { claimNo: "WC-1010", serial: "MB12-240630-0152", model: "MB-12V-150Ah", city: "Lucknow", date: "2026-11-30", status: "Inspection" },
+      { claimNo: "WC-1011", serial: "MB06-240525-0084", model: "MB-6V-150Ah", city: "Surat", date: "2026-11-14", status: "New" },
+      { claimNo: "WC-1012", serial: "MB12-240410-0219", model: "MB-12V-100Ah", city: "Chandigarh", date: "2026-11-12", status: "Approved" },
+      { claimNo: "WC-1013", serial: "MB24-240713-0057", model: "MB-24V-150Ah", city: "Visakhapatnam", date: "2026-11-29", status: "Inspection" },
+      { claimNo: "WC-1014", serial: "MB12-240209-0331", model: "MB-12V-75Ah", city: "Indore", date: "2026-11-10", status: "Rejected" },
+      { claimNo: "WC-1015", serial: "MB12-240821-0026", model: "MB-12V-100Ah", city: "Delhi", date: "2026-12-04", status: "New" }
+    ];
+    const statuses = ["New", "Inspection", "Approved", "Rejected"];
+    const terminalStatuses = new Set(["Approved", "Rejected"]);
+    const demoMode = true;
+    const elements = {
+      appShell: document.getElementById("appShell"),
+      authScreen: document.getElementById("authScreen"),
+      loginForm: document.getElementById("loginForm"),
+      loginError: document.getElementById("loginError"),
+      summary: document.getElementById("summaryCards"),
+      body: document.getElementById("claimsBody"),
+      empty: document.getElementById("emptyState"),
+      search: document.getElementById("searchInput"),
+      filter: document.getElementById("statusFilter"),
+      recordCount: document.getElementById("recordCount"),
+      modal: document.getElementById("updateModal"),
+      claimSummary: document.getElementById("claimSummary"),
+      choices: document.getElementById("statusChoices"),
+      toastRegion: document.getElementById("toastRegion"),
+      sidebar: document.getElementById("sidebar"),
+      main: document.getElementById("main"),
+      scrim: document.getElementById("mobileScrim"),
+      profileName: document.getElementById("profileName"),
+      profileRole: document.getElementById("profileRole"),
+      profileAvatar: document.getElementById("profileAvatar"),
+      logoutButton: document.getElementById("logoutButton"),
+      usersNav: document.getElementById("usersNav"),
+      overview: document.getElementById("overviewSection"),
+      claimsSection: document.getElementById("claimsSection"),
+      usersSection: document.getElementById("usersSection"),
+      usersBody: document.getElementById("usersBody"),
+      usersEmpty: document.getElementById("usersEmpty"),
+      registerButton: document.getElementById("registerClaimButton"),
+      registerModal: document.getElementById("registerModal"),
+      registerForm: document.getElementById("registerForm"),
+      registerError: document.getElementById("registerError"),
+      userModal: document.getElementById("userModal"),
+      userForm: document.getElementById("userForm"),
+      userError: document.getElementById("userError"),
+      inspectionResultBox: document.getElementById("inspectionResultBox"),
+      inspectionResult: document.getElementById("inspectionResult"),
+      choices: document.getElementById("statusChoices"),
+      confirmUpdate: document.getElementById("confirmUpdate")
+    };
+    let activeClaimNo = null;
+    let previousFocus = null;
+    let activeUser = null;
+    let apiSummary = null;
+    let apiTotal = claims.length;
+    let apiInspectors = [];
+    let claimsRequestId = 0;
+    let searchTimer = null;
+    let modalMode = "status";
+
+    const iconSvg = {
+      total: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14v13H5zM8 7V4h8v3M8 11h8M8 15h5"/></svg>',
+      new: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+      inspection: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4M10.5 7v4l2.5 1.5"/></svg>',
+      approved: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>',
+      rejected: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>'
+    };
+
+    function safeText(value) {
+      return String(value == null ? "" : value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    async function apiRequest(url, options) {
+      const requestOptions = options || {};
+      const headers = new Headers(requestOptions.headers || {});
+      if (requestOptions.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
+      const response = await fetch(url, {
+        ...requestOptions,
+        headers,
+        credentials: "same-origin"
+      });
+      if (response.status === 204) return null;
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const error = new Error(payload.error || `Request failed (${response.status}).`);
+        error.status = response.status;
+        throw error;
+      }
+      return payload;
+    }
+
+    async function loadServerClaims() {
+      const requestId = ++claimsRequestId;
+      const params = new URLSearchParams({
+        status: elements.filter.value,
+        q: elements.search.value.trim(),
+        limit: "100"
+      });
+      const data = await apiRequest(`/api/claims?${params.toString()}`);
+      if (requestId !== claimsRequestId) return;
+      claims.splice(0, claims.length, ...data.claims);
+      apiTotal = data.total;
+      apiSummary = data.summary;
+      render();
+    }
+
+    async function loadUsers() {
+      const data = await apiRequest("/api/users");
+      renderUsers(data.users);
+    }
+
+    async function loadWorkspaceData() {
+      if (activeUser.role === "Admin") {
+        const data = await apiRequest("/api/users?role=Inspector");
+        apiInspectors = data.users.filter(user => user.isActive);
+      } else {
+        apiInspectors = [];
+      }
+      await loadServerClaims();
+      if (activeUser.role === "Admin") await loadUsers();
+    }
+
+    function showLogin(message) {
+      activeUser = null;
+      elements.appShell.hidden = true;
+      elements.authScreen.hidden = false;
+      elements.usersNav.hidden = true;
+      elements.registerButton.hidden = true;
+      elements.logoutButton.hidden = true;
+      elements.loginError.textContent = message || "";
+      elements.loginForm.reset();
+    }
+
+    async function enterWorkspace(user) {
+      activeUser = user;
+      elements.profileName.textContent = user.fullName;
+      elements.profileRole.textContent = user.role;
+      elements.profileAvatar.textContent = user.fullName.split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
+      elements.usersNav.hidden = user.role !== "Admin";
+      elements.registerButton.hidden = !["Admin", "Staff"].includes(user.role);
+      elements.logoutButton.hidden = false;
+      elements.authScreen.hidden = true;
+      elements.appShell.hidden = false;
+      elements.main.dataset.view = "dashboard";
+      elements.overview.hidden = false;
+      elements.claimsSection.hidden = false;
+      elements.usersSection.hidden = true;
+      document.querySelectorAll("[data-nav-target]").forEach(link => {
+        const isCurrent = link.dataset.navTarget === "dashboard";
+        link.classList.toggle("active", isCurrent);
+        if (isCurrent) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+      elements.usersSection.hidden = true;
+      try {
+        await loadWorkspaceData();
+      } catch (error) {
+        if (error.status === 401) {
+          showLogin("Your session expired. Sign in again.");
+          return;
+        }
+        showToast(error.message, "error");
+      }
+    }
+
+    async function initializeServerMode() {
+      elements.appShell.hidden = true;
+      elements.authScreen.hidden = false;
+      try {
+        const data = await apiRequest("/api/auth/me");
+        await enterWorkspace(data.user);
+      } catch (error) {
+        if (error.status !== 401) {
+          elements.loginError.textContent = "Could not reach the API. Start the dashboard server and try again.";
+        }
+      }
+    }
+
+    function formatDate(dateValue) {
+      const date = new Date(`${safeText(dateValue)}T00:00:00`);
+      return Number.isNaN(date.getTime()) ? "—" : new Intl.DateTimeFormat("en-IN", {
+        day: "2-digit", month: "short", year: "numeric"
+      }).format(date);
+    }
+
+    function getSummaryItems() {
+      return [
+        { key: "total", label: "Total Claims", foot: "All warranty requests", count: claims.length },
+        { key: "new", label: "New Claims", foot: "Awaiting inspection", count: claims.filter(claim => claim.status === "New").length },
+        { key: "inspection", label: "Under Inspection", foot: "Currently being assessed", count: claims.filter(claim => claim.status === "Inspection").length },
+        { key: "approved", label: "Approved Claims", foot: "Warranty claims approved", count: claims.filter(claim => claim.status === "Approved").length },
+        { key: "rejected", label: "Rejected Claims", foot: "Warranty claims rejected", count: claims.filter(claim => claim.status === "Rejected").length }
+      ];
+    }
+
+    function renderSummary() {
+      const items = !demoMode && apiSummary ? [
+        { key: "total", label: "Total Claims", foot: "Claims you can access", count: apiSummary.total },
+        { key: "new", label: "New Claims", foot: "Awaiting inspection", count: apiSummary.new },
+        { key: "inspection", label: "Under Inspection", foot: "Currently being assessed", count: apiSummary.inspection },
+        { key: "approved", label: "Approved Claims", foot: "Warranty claims approved", count: apiSummary.approved },
+        { key: "rejected", label: "Rejected Claims", foot: "Warranty claims rejected", count: apiSummary.rejected }
+      ] : getSummaryItems();
+      elements.summary.innerHTML = items.map(item => `
+        <article class="summary-card">
+          <div class="card-top"><span class="card-label">${item.label}</span><span class="card-icon ${item.key}">${iconSvg[item.key]}</span></div>
+          <div class="card-value">${item.count}</div><div class="card-foot">${item.foot}</div>
+        </article>`).join("");
+    }
+
+    function getVisibleClaims() {
+      const query = elements.search.value.trim().toLocaleLowerCase();
+      const selectedStatus = elements.filter.value;
+      return claims.filter(claim => {
+        const matchesSearch = !query ||
+          safeText(claim.claimNo).toLocaleLowerCase().includes(query) ||
+          safeText(claim.serial).toLocaleLowerCase().includes(query);
+        const matchesStatus = selectedStatus === "All" || claim.status === selectedStatus;
+        return matchesSearch && matchesStatus;
+      });
+    }
+
+    function actionFor(claim) {
+      if (!demoMode && activeUser) {
+        if (terminalStatuses.has(claim.status)) {
+          return `<span class="action-button terminal" aria-label="${safeText(claim.status)} claim; no further updates">Closed</span>`;
+        }
+        if (activeUser.role === "Admin") {
+          if (claim.status === "New") return '<button class="action-button" type="button" data-claim-action="start" aria-label="Start inspection for this claim">Start inspection <span aria-hidden="true">›</span></button>';
+          if (claim.status === "Inspection") return '<button class="action-button" type="button" data-claim-action="review" aria-label="Review this claim outcome">Review claim <span aria-hidden="true">›</span></button>';
+        }
+        if (activeUser.role === "Inspector") {
+          if (claim.status === "New") return '<button class="action-button" type="button" data-claim-action="start" aria-label="Start inspection for this claim">Start inspection <span aria-hidden="true">›</span></button>';
+          if (claim.status === "Inspection") return '<button class="action-button" type="button" data-claim-action="inspection" aria-label="Submit inspection findings">Submit findings <span aria-hidden="true">›</span></button>';
+        }
+        return '<span class="action-button terminal">View only</span>';
+      }
+      if (claim.status === "New") {
+        return '<button class="action-button" type="button" data-claim-action="update" aria-label="Start inspection for this claim">Start inspection <span aria-hidden="true">›</span></button>';
+      }
+      if (claim.status === "Inspection") {
+        return '<button class="action-button" type="button" data-claim-action="update" aria-label="Review this claim outcome">Review claim <span aria-hidden="true">›</span></button>';
+      }
+      return `<span class="action-button terminal" aria-label="${claim.status} claim; no further updates">Closed</span>`;
+    }
+
+    function renderAssigneeControl(claim) {
+      if (demoMode || !activeUser || activeUser.role !== "Admin" || terminalStatuses.has(claim.status)) return "";
+      const options = ['<option value="">Unassigned</option>', ...apiInspectors.map(user =>
+        `<option value="${safeText(user.userId)}" ${user.userId === claim.assignedInspector ? "selected" : ""}>${safeText(user.fullName)}</option>`
+      )].join("");
+      return `<select class="assignee-select" data-assignee-select="${safeText(claim.claimId)}" aria-label="Assign inspector for ${safeText(claim.claimNo)}">${options}</select>`;
+    }
+
+    function renderTable() {
+      const visibleClaims = demoMode ? getVisibleClaims() : claims;
+      elements.body.innerHTML = visibleClaims.map(claim => {
+        const statusClass = statuses.includes(claim.status) ? `status-${claim.status.toLocaleLowerCase()}` : "";
+        return `<tr data-claim-no="${safeText(claim.claimNo)}" data-claim-id="${safeText(claim.claimId)}">
+          <td class="claim-number">${safeText(claim.claimNo) || "—"}</td>
+          <td class="serial-number">${safeText(claim.serial) || "—"}</td>
+          <td>${safeText(claim.model) || "—"}</td>
+          <td>${safeText(claim.city) || "—"}</td>
+          <td>${formatDate(claim.date)}</td>
+          <td><span class="status-badge ${statusClass}">${safeText(claim.status) || "Unknown"}</span></td>
+          <td>${renderAssigneeControl(claim)}${actionFor(claim)}</td>
+        </tr>`;
+      }).join("");
+      elements.empty.hidden = visibleClaims.length !== 0;
+      const total = demoMode ? claims.length : apiTotal;
+      elements.recordCount.innerHTML = `Showing <strong>${visibleClaims.length}</strong> of <strong>${total}</strong> claims`;
+    }
+
+    function renderUsers(users) {
+      elements.usersBody.innerHTML = users.map(user => `
+        <tr data-user-id="${safeText(user.userId)}">
+          <td>${safeText(user.fullName)}</td>
+          <td>${safeText(user.email)}</td>
+          <td><span class="role-tag">${safeText(user.role)}</span></td>
+          <td><span class="status-badge ${user.isActive ? "status-approved" : "status-rejected"}">${user.isActive ? "Active" : "Inactive"}</span></td>
+          <td><button class="action-button" type="button" data-user-active="${user.isActive ? "false" : "true"}">${user.isActive ? "Deactivate" : "Reactivate"}</button></td>
+        </tr>`).join("");
+      elements.usersEmpty.hidden = users.length !== 0;
+    }
+
+    function render() {
+      renderSummary();
+      renderTable();
+    }
+
+    function getAllowedNextStatuses(claim) {
+      if (claim.status === "New") return ["Inspection"];
+      if (claim.status === "Inspection") return ["Approved", "Rejected"];
+      return [];
+    }
+
+    function openUpdateModal(claim) {
+      const choices = getAllowedNextStatuses(claim);
+      if (choices.length === 0) return;
+      activeClaimNo = claim.claimNo;
+      modalMode = "status";
+      previousFocus = document.activeElement;
+      elements.claimSummary.innerHTML = `<strong>${safeText(claim.claimNo)}</strong> · ${safeText(claim.serial)}<br>Current status: <strong>${safeText(claim.status)}</strong>`;
+      elements.choices.hidden = false;
+      elements.inspectionResultBox.hidden = true;
+      elements.confirmUpdate.textContent = "Confirm update";
+      elements.choices.innerHTML = choices.map((status, index) => {
+        const id = `nextStatus${index}`;
+        const markClass = status === "Rejected" ? "choice-mark reject" : "choice-mark";
+        return `<label class="status-choice" for="${id}"><input id="${id}" type="radio" name="nextStatus" value="${status}" ${index === 0 ? "checked" : ""}><span><i class="${markClass}" aria-hidden="true"></i>${status}</span></label>`;
+      }).join("");
+      elements.modal.hidden = false;
+      const firstChoice = elements.choices.querySelector("input");
+      if (firstChoice) firstChoice.focus();
+    }
+
+    function openInspectionModal(claim) {
+      activeClaimNo = claim.claimNo;
+      modalMode = "inspection";
+      previousFocus = document.activeElement;
+      elements.claimSummary.innerHTML = `<strong>${safeText(claim.claimNo)}</strong> · ${safeText(claim.serial)}<br>Current status: <strong>${safeText(claim.status)}</strong>`;
+      elements.choices.hidden = true;
+      elements.inspectionResult.value = claim.inspectionResult || "";
+      elements.inspectionResultBox.hidden = false;
+      elements.confirmUpdate.textContent = "Save findings";
+      elements.modal.hidden = false;
+      elements.inspectionResult.focus();
+    }
+
+    function closeUpdateModal() {
+      elements.modal.hidden = true;
+      activeClaimNo = null;
+      modalMode = "status";
+      elements.choices.hidden = false;
+      elements.inspectionResultBox.hidden = true;
+      elements.confirmUpdate.textContent = "Confirm update";
+      if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+    }
+
+    function showToast(message, type) {
+      const toast = document.createElement("div");
+      toast.className = type === "error" ? "toast error" : "toast";
+      toast.setAttribute("role", type === "error" ? "alert" : "status");
+      toast.innerHTML = `<span class="toast-mark" aria-hidden="true">${type === "error" ? "!" : "✓"}</span><span>${safeText(message)}</span>`;
+      elements.toastRegion.appendChild(toast);
+      window.setTimeout(() => toast.remove(), 3600);
+    }
+
+    async function confirmClaimUpdate() {
+      const claim = claims.find(item => item.claimNo === activeClaimNo);
+      if (!claim) {
+        closeUpdateModal();
+        return;
+      }
+      if (modalMode === "inspection") {
+        const result = elements.inspectionResult.value.trim();
+        if (result.length < 10 || result.length > 2000) {
+          elements.inspectionResult.setCustomValidity("Enter 10 to 2,000 characters.");
+          elements.inspectionResult.reportValidity();
+          return;
+        }
+        elements.inspectionResult.setCustomValidity("");
+        if (!window.confirm(`Submit inspection findings for ${claim.claimNo}?`)) return;
+        try {
+          await apiRequest(`/api/claims/${encodeURIComponent(claim.claimId)}/inspection`, {
+            method: "POST",
+            body: JSON.stringify({ result })
+          });
+          closeUpdateModal();
+          await loadServerClaims();
+          showToast(`Inspection findings saved for ${claim.claimNo}.`);
+        } catch (error) {
+          showToast(error.message, "error");
+        }
+        return;
+      }
+      const selected = elements.choices.querySelector('input[name="nextStatus"]:checked');
+      if (!claim || !selected || !getAllowedNextStatuses(claim).includes(selected.value)) {
+        closeUpdateModal();
+        return;
+      }
+      const nextStatus = selected.value;
+      const confirmed = window.confirm(`Update ${claim.claimNo} from ${claim.status} to ${nextStatus}?`);
+      if (!confirmed) return;
+      if (demoMode) {
+        claim.status = nextStatus;
+        closeUpdateModal();
+        render();
+        showToast(`${claim.claimNo} updated to ${nextStatus}.`);
+        return;
+      }
+      try {
+        await apiRequest(`/api/claims/${encodeURIComponent(claim.claimId)}/status`, {
+          method: "PATCH",
+          body: JSON.stringify({ status: nextStatus })
+        });
+        closeUpdateModal();
+        await loadServerClaims();
+        showToast(`${claim.claimNo} updated to ${nextStatus}.`);
+      } catch (error) {
+        showToast(error.message, "error");
+      }
+    }
+
+    async function updateServerStatus(claim, status) {
+      if (!window.confirm(`Update ${claim.claimNo} from ${claim.status} to ${status}?`)) return;
+      try {
+        await apiRequest(`/api/claims/${encodeURIComponent(claim.claimId)}/status`, {
+          method: "PATCH",
+          body: JSON.stringify({ status })
+        });
+        await loadServerClaims();
+        showToast(`${claim.claimNo} updated to ${status}.`);
+      } catch (error) {
+        showToast(error.message, "error");
+      }
+    }
+
+    async function updateAssignee(select) {
+      const claim = claims.find(item => item.claimId === select.dataset.assigneeSelect);
+      if (!claim) return;
+      const inspectorId = select.value || null;
+      const inspectorName = apiInspectors.find(user => user.userId === inspectorId)?.fullName || "unassigned";
+      if (!window.confirm(`Assign ${claim.claimNo} to ${inspectorName}?`)) {
+        await loadServerClaims();
+        return;
+      }
+      try {
+        await apiRequest(`/api/claims/${encodeURIComponent(claim.claimId)}/assignee`, {
+          method: "PATCH",
+          body: JSON.stringify({ inspectorId })
+        });
+        await loadServerClaims();
+        showToast(`${claim.claimNo} assignment updated.`);
+      } catch (error) {
+        showToast(error.message, "error");
+        await loadServerClaims();
+      }
+    }
+
+    async function createClaim(event) {
+      event.preventDefault();
+      elements.registerError.textContent = "";
+      const formData = new FormData(elements.registerForm);
+      const claim = Object.fromEntries(formData.entries());
+      try {
+        await apiRequest("/api/claims", { method: "POST", body: JSON.stringify(claim) });
+        elements.registerModal.hidden = true;
+        elements.registerForm.reset();
+        await loadServerClaims();
+        showToast("Warranty claim registered.");
+      } catch (error) {
+        elements.registerError.textContent = error.message;
+      }
+    }
+
+    async function createUser(event) {
+      event.preventDefault();
+      elements.userError.textContent = "";
+      const user = Object.fromEntries(new FormData(elements.userForm).entries());
+      try {
+        await apiRequest("/api/users", { method: "POST", body: JSON.stringify(user) });
+        elements.userModal.hidden = true;
+        elements.userForm.reset();
+        await loadWorkspaceData();
+        showToast("User account created.");
+      } catch (error) {
+        elements.userError.textContent = error.message;
+      }
+    }
+
+    async function toggleUserActive(button) {
+      const row = button.closest("tr");
+      const isActive = button.dataset.userActive === "true";
+      if (!window.confirm(`${isActive ? "Reactivate" : "Deactivate"} this user account?`)) return;
+      try {
+        await apiRequest(`/api/users/${encodeURIComponent(row.dataset.userId)}/active`, {
+          method: "PATCH",
+          body: JSON.stringify({ isActive })
+        });
+        await loadWorkspaceData();
+        showToast(`User account ${isActive ? "reactivated" : "deactivated"}.`);
+      } catch (error) {
+        showToast(error.message, "error");
+      }
+    }
+
+    async function signOut() {
+      try {
+        await apiRequest("/api/auth/logout", { method: "POST" });
+        showLogin("");
+      } catch (error) {
+        showToast(error.message, "error");
+      }
+    }
+
+    function setSidebarState() {
+      const isMobile = window.matchMedia("(max-width: 760px)").matches;
+      if (isMobile) {
+        const open = elements.sidebar.classList.toggle("mobile-open");
+        elements.scrim.classList.toggle("visible", open);
+        document.getElementById("sidebarToggle").setAttribute("aria-expanded", String(open));
+      } else {
+        const collapsed = elements.sidebar.classList.toggle("collapsed");
+        elements.main.classList.toggle("expanded", collapsed);
+        document.getElementById("sidebarToggle").setAttribute("aria-expanded", String(!collapsed));
+      }
+    }
+
+    function navigateWorkspace(event) {
+      const button = event.target.closest("[data-nav-target]");
+      if (!button) return;
+      const view = button.dataset.navTarget;
+      if (!["dashboard", "claims", "overview", "users"].includes(view)) return;
+      if (view === "users" && (!activeUser || activeUser.role !== "Admin")) return;
+
+      elements.main.dataset.view = view;
+      elements.overview.hidden = view === "claims" || view === "users";
+      document.getElementById("claimsSection").hidden = view === "overview" || view === "users";
+      elements.usersSection.hidden = view !== "users";
+      document.querySelectorAll("[data-nav-target]").forEach(link => {
+        const isCurrent = link === button;
+        link.classList.toggle("active", isCurrent);
+        if (isCurrent) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+      window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+      });
+      if (window.matchMedia("(max-width: 760px)").matches) {
+        elements.sidebar.classList.remove("mobile-open");
+        elements.scrim.classList.remove("visible");
+        document.getElementById("sidebarToggle").setAttribute("aria-expanded", "false");
+      }
+      if (view === "users") loadUsers().catch(error => showToast(error.message, "error"));
+    }
+
+    document.querySelector('nav[aria-label="Workspace"]').addEventListener("click", navigateWorkspace);
+    function refreshClaimsForCurrentMode() {
+      if (demoMode) {
+        renderTable();
+        return;
+      }
+      clearTimeout(searchTimer);
+      searchTimer = window.setTimeout(() => {
+        loadServerClaims().catch(error => {
+          if (error.status === 401) showLogin("Your session expired. Sign in again.");
+          else showToast(error.message, "error");
+        });
+      }, 180);
+    }
+
+    elements.search.addEventListener("input", refreshClaimsForCurrentMode);
+    elements.filter.addEventListener("change", refreshClaimsForCurrentMode);
+    elements.body.addEventListener("click", event => {
+      const button = event.target.closest("[data-claim-action]");
+      if (!button) return;
+      const row = button.closest("tr");
+      const claim = claims.find(item => item.claimNo === row.dataset.claimNo);
+      if (!claim) return;
+      if (demoMode || button.dataset.claimAction === "review") openUpdateModal(claim);
+      else if (button.dataset.claimAction === "start") updateServerStatus(claim, "Inspection");
+      else if (button.dataset.claimAction === "inspection") openInspectionModal(claim);
+    });
+    elements.body.addEventListener("change", event => {
+      const select = event.target.closest("[data-assignee-select]");
+      if (select) updateAssignee(select);
+    });
+    elements.usersBody.addEventListener("click", event => {
+      const button = event.target.closest("[data-user-active]");
+      if (button) toggleUserActive(button);
+    });
+    elements.loginForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      elements.loginError.textContent = "";
+      const credentials = Object.fromEntries(new FormData(elements.loginForm).entries());
+      try {
+        const data = await apiRequest("/api/auth/login", { method: "POST", body: JSON.stringify(credentials) });
+        await enterWorkspace(data.user);
+      } catch (error) {
+        elements.loginError.textContent = error.message;
+      }
+    });
+    elements.logoutButton.addEventListener("click", signOut);
+    elements.registerButton.addEventListener("click", () => {
+      elements.registerError.textContent = "";
+      elements.registerForm.reset();
+      document.getElementById("claimDate").value = new Date().toISOString().slice(0, 10);
+      elements.registerModal.hidden = false;
+      document.getElementById("claimSerial").focus();
+    });
+    elements.registerForm.addEventListener("submit", createClaim);
+    elements.registerModal.addEventListener("click", event => {
+      if (event.target === elements.registerModal || event.target.closest("[data-close-register]")) {
+        elements.registerModal.hidden = true;
+      }
+    });
+    document.getElementById("addUserButton").addEventListener("click", () => {
+      elements.userError.textContent = "";
+      elements.userForm.reset();
+      elements.userModal.hidden = false;
+      document.getElementById("userFullName").focus();
+    });
+    elements.userForm.addEventListener("submit", createUser);
+    elements.userModal.addEventListener("click", event => {
+      if (event.target === elements.userModal || event.target.closest("[data-close-user]")) {
+        elements.userModal.hidden = true;
+      }
+    });
+    elements.confirmUpdate.addEventListener("click", confirmClaimUpdate);
+    document.getElementById("cancelUpdate").addEventListener("click", closeUpdateModal);
+    document.getElementById("modalClose").addEventListener("click", closeUpdateModal);
+    elements.modal.addEventListener("click", event => {
+      if (event.target === elements.modal) closeUpdateModal();
+    });
+    elements.modal.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeUpdateModal();
+    });
+    document.getElementById("sidebarToggle").addEventListener("click", setSidebarState);
+    elements.scrim.addEventListener("click", () => {
+      elements.sidebar.classList.remove("mobile-open");
+      elements.scrim.classList.remove("visible");
+      document.getElementById("sidebarToggle").setAttribute("aria-expanded", "false");
+    });
+    document.getElementById("currentDate").textContent = new Intl.DateTimeFormat("en-IN", {
+      weekday: "short", day: "2-digit", month: "short", year: "numeric"
+    }).format(new Date());
+    if (demoMode) {
+      elements.appShell.hidden = false;
+      elements.authScreen.hidden = true;
+      elements.usersNav.hidden = true;
+      elements.registerButton.hidden = true;
+      elements.logoutButton.hidden = true;
+      render();
+    } else {
+      initializeServerMode();
+    }
+  </script>
+</body>
+</html>
